@@ -179,3 +179,19 @@ test('Android-Widget zeigt Zurückgestelltes nicht', async ({ browser }) => {
   expect(w.items.map(i => i.name)).not.toContain('Ostergeschenke kaufen');
   expect(w.items.map(i => i.name)).toContain('Steuer');
 });
+
+test('Heute ohne Fälliges: „nichts fällig“ und Zahl der Schnellaufgaben', async ({ browser }) => {
+  const { page } = await openApp(browser, { now: NOW, data: { projects: [], tags: [], tasks: [
+    task('q1', 'Milch', { quick: true }), task('q2', 'Brot', { quick: true }), task('w', 'Später', { due: '2026-12-20' })] } });
+  await page.click('#tabToday');
+  await expect(page.locator('.tc-sub')).toHaveText('Mittwoch, 16. Dezember · nichts fällig · 2 Schnellaufgaben');
+  await expect(page.locator('.tc-bar')).toHaveCount(0);
+});
+
+test('Kopfzeile: Titel wird mit Sync-Anzeige auf dem Handy nicht abgeschnitten', async ({ browser }) => {
+  const { page } = await open(browser);
+  await page.evaluate(() => { setSyncCfg({ url: 'https://x', user: 'u', pass: 'p', path: 'a.json', auto: false, lastSync: Date.now() }); setSyncStatus('ok'); });
+  await expect(page.locator('#syncStatus')).toHaveText(/☁️ \d/);
+  const [sw, cw] = await page.locator('.head-inner h1').evaluate(e => [e.scrollWidth, e.clientWidth]);
+  expect(sw).toBeLessThanOrEqual(cw);
+});

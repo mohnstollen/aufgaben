@@ -327,7 +327,7 @@
     padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--surface);
     color:var(--muted); font-size:12.5px; cursor:pointer; white-space:nowrap; flex-shrink:0;
   }
-  @media (max-width:480px){ .head-inner h1{font-size:19px} .sync-pill{padding:5px 9px} }
+  @media (max-width:480px){ .head-inner h1{font-size:19px} .sync-pill{padding:5px 9px} .sync-pill .sp-tx{display:none} }
   @media (hover:hover){ .sync-pill:hover{border-color:var(--accent)} }
   .sync-pill.ok{color:var(--c-green)}
   .sync-pill.busy{color:var(--c-blue)}
@@ -1376,7 +1376,9 @@ function renderTodayHead(){
   const doneToday=data.tasks.filter(t=>t.done && !t.quick && toDateStr(t.doneAt)===today).length;
   const total=open+doneToday;
   const datum=now.toLocaleDateString('de-DE',{ weekday:'long', day:'numeric', month:'long' });
-  const status = !total ? 'nichts geplant' : `${doneToday} von ${total} erledigt`;
+  const quick=data.tasks.filter(t=>t.quick && !t.done).length;
+  const status = (!total ? 'nichts fällig' : `${doneToday} von ${total} erledigt`)
+    + (quick ? ` · ${quick} Schnellaufgabe${quick===1?'':'n'}` : '');
   let week='';
   for(let i=0; i<7; i++){
     const d=addDays(i), dt=new Date(d+'T00:00:00');
@@ -2809,8 +2811,9 @@ function setSyncStatus(state, msg){
   if(!syncConfigured(cfg)){ el.style.display='none'; return; }
   el.style.display='';
   el.className='sync-pill '+state;
-  const labels={ busy:'⟳ Sync …', ok:'☁️ '+(cfg.lastSync?fmtTime(cfg.lastSync):'bereit'), err:'⚠️ Fehler', off:'☁️ offline', locked:'🔒 gesperrt' };
-  el.textContent=labels[state]||labels.ok;
+  const labels={ busy:['⟳','Sync …'], ok:['☁️', cfg.lastSync?fmtTime(cfg.lastSync):'bereit'], err:['⚠️','Fehler'], off:['☁️','offline'], locked:['🔒','gesperrt'] };
+  const [ic, tx]=labels[state]||labels.ok;
+  el.innerHTML=`${ic}<span class="sp-tx"> ${tx}</span>`;          // auf schmalen Handys nur das Symbol (Text steht im Tooltip)
   el.title=msg || (cfg.lastSync ? 'Zuletzt synchronisiert: '+new Date(cfg.lastSync).toLocaleString('de-DE')+' – tippen zum Synchronisieren' : 'Tippen zum Synchronisieren');
 }
 

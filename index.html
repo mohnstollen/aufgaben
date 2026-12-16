@@ -66,7 +66,7 @@
     border-bottom:1px solid var(--border);
   }
   h1{margin:0; font-size:20px; letter-spacing:.3px}
-  .wrap{max-width:920px; margin:0 auto; padding:10px 14px 120px}
+  .wrap{max-width:920px; margin:0 auto; padding:10px 14px 170px}
   .head-inner{max-width:920px; margin:0 auto; display:flex; align-items:center; gap:4px}
   .head-inner h1{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-left:4px}
   .hbtn{position:relative; width:40px; height:40px; border-radius:10px; border:none; background:none; color:var(--muted);
@@ -103,14 +103,39 @@
   .chip.more{border-style:dashed}
   .chip.reset{color:var(--c-red); border-color:var(--c-red)}
 
-  .tabs{display:flex; gap:6px; margin-bottom:10px}
-  .tab{
-    padding:9px 16px; border-radius:10px; cursor:pointer; font-size:13.5px; font-family:inherit;
-    color:var(--muted); border:1px solid transparent; background:none;
-  }
-  .tab.active{background:var(--surface2); color:var(--text); border-color:var(--border)}
-  .tab .cnt{font-size:11.5px; margin-left:4px; padding:1px 7px; border-radius:10px; background:var(--surface2); color:var(--muted)}
-  .tab.active .cnt{background:var(--surface)}
+  /* Untere Tab-Leiste */
+  .bnav{position:fixed; left:0; right:0; bottom:0; z-index:25; background:var(--header-bg); backdrop-filter:blur(10px);
+    border-top:1px solid var(--border); padding:2px 6px calc(2px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)))}
+  .bnav-in{display:flex; max-width:560px; margin:0 auto}
+  .bn{flex:1; position:relative; display:flex; flex-direction:column; align-items:center; gap:3px; padding:8px 0 6px;
+    background:none; border:none; color:var(--muted); font-size:11.5px; font-family:inherit; cursor:pointer; min-width:0}
+  .bn svg{width:23px; height:23px}
+  .bn.active{color:var(--text); font-weight:600}
+  .bn.active svg{color:var(--accent)}
+  .bn .cnt{position:absolute; top:2px; left:calc(50% + 5px); min-width:18px; height:18px; padding:0 5px; border-radius:9px;
+    background:var(--surface2); color:var(--text); font-size:10.5px; font-weight:700; line-height:18px; text-align:center}
+  .bn .cnt:empty{display:none}
+  .bn .cnt.hot{background:var(--accent); color:#fff}
+  /* Heute: Begrüßung und Wochenleiste */
+  .today-card{border-radius:var(--radius); padding:14px 16px 12px; margin-bottom:10px; border:1px solid var(--border);
+    background:linear-gradient(135deg, var(--c-blue-bg), var(--surface) 75%)}
+  .today-card.t-morning{background:linear-gradient(135deg, var(--c-amber-bg), var(--c-blue-bg) 60%, var(--surface))}
+  .today-card.t-evening{background:linear-gradient(135deg, var(--c-violet-bg), var(--c-blue-bg) 60%, var(--surface))}
+  .today-card.t-night{background:linear-gradient(135deg, var(--c-violet-bg), var(--surface) 75%)}
+  .tc-title{font-size:21px; font-weight:700; letter-spacing:.2px}
+  .tc-sub{font-size:13px; color:var(--muted); margin-top:3px}
+  .tc-bar{height:5px; border-radius:3px; background:var(--surface2); overflow:hidden; margin-top:10px}
+  .tc-bar>div{height:100%; background:var(--green); transition:width .3s}
+  .week{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:12px}
+  .wd{display:flex; flex-direction:column; align-items:center; gap:1px; padding:6px 0 5px; border-radius:12px; cursor:pointer;
+    border:1px solid var(--border); background:var(--surface); color:var(--muted); font-family:inherit; min-width:0}
+  .wd .wd-n{font-size:11.5px}
+  .wd .wd-d{font-size:17px; font-weight:700; color:var(--text)}
+  .wd .wd-dots{height:8px; font-size:14px; line-height:6px; color:var(--accent); letter-spacing:1px}
+  .wd.today .wd-n{color:var(--accent); font-weight:600}
+  .wd.active{border-color:var(--accent); background:var(--c-blue-bg)}
+  .wd.we .wd-d{color:var(--muted)}
+  .badge.start{background:var(--c-teal-bg); color:var(--c-teal)}
 
   .group-h{display:flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:var(--muted);
     text-transform:uppercase; letter-spacing:.6px; margin:10px 2px 0}
@@ -118,6 +143,7 @@
   .group-h .n{font-weight:500; opacity:.8}
   .group-h.overdue{color:var(--c-red)}
   .group-h.today{color:var(--c-blue)}
+  .group-h.deferred{color:var(--c-teal)}
   .group-h.qsec{color:var(--c-amber)}
   .quick-add{display:flex; align-items:center; gap:10px; background:var(--surface); border:1px dashed var(--border);
     border-radius:var(--radius); padding:2px 4px 2px 14px; margin-bottom:10px}
@@ -211,14 +237,14 @@
   .empty{text-align:center; color:var(--muted); padding:60px 20px; font-size:14px}
 
   .fab{
-    position:fixed; right:26px; bottom:calc(26px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom))); width:60px; height:60px; border-radius:50%;
+    position:fixed; right:22px; bottom:calc(84px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom))); width:58px; height:58px; border-radius:50%;
     background:var(--accent); border:none; color:#fff; font-size:32px; cursor:pointer;
     box-shadow:var(--shadow); z-index:30; display:grid; place-items:center; transition:.15s;
   }
   @media (hover:hover){ .fab:hover{background:var(--accent-hover); transform:scale(1.06)} }
 
   .toast{
-    position:fixed; bottom:calc(26px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom))); left:50%; transform:translateX(-50%) translateY(80px);
+    position:fixed; bottom:calc(84px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom))); left:50%; transform:translateX(-50%) translateY(80px);
     background:var(--surface2); border:1px solid var(--border); color:var(--text);
     padding:12px 20px; border-radius:12px; box-shadow:var(--shadow); z-index:60;
     font-size:14px; opacity:0; transition:.25s; pointer-events:none; max-width:90vw; text-align:center;
@@ -228,7 +254,7 @@
   .toast.show.has-action{pointer-events:auto}
   .toast button{background:none; border:none; color:var(--accent); font-weight:700; font-size:14px; cursor:pointer;
     padding:6px 4px; font-family:inherit; white-space:nowrap}
-  @media (max-width:600px){ .toast{bottom:calc(100px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)))} }
+  @media (max-width:600px){ .toast{bottom:calc(156px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom)))} }
 
   .overlay{
     position:fixed; inset:0; background:var(--overlay); backdrop-filter:blur(3px);
@@ -347,10 +373,7 @@
   </div>
   <div class="panel filters" id="filters" hidden></div>
 
-  <div class="tabs" role="tablist">
-    <button type="button" class="tab active" role="tab" aria-selected="true" id="tabActive">Offen<span class="cnt" id="cntActive"></span></button>
-    <button type="button" class="tab" role="tab" aria-selected="false" id="tabArchive">Erledigt<span class="cnt" id="cntArchive"></span></button>
-  </div>
+  <div id="todayHead" hidden></div>
 
   <div class="quick-add" id="quickAddBox">
     <span aria-hidden="true">⚡</span>
@@ -366,6 +389,12 @@
 </div>
 
 <button class="fab" id="fab" title="Neue Aufgabe" aria-label="Neue Aufgabe">+</button>
+<nav class="bnav" aria-label="Ansichten"><div class="bnav-in" role="tablist">
+  <button type="button" class="bn" role="tab" id="tabToday" data-view="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>Heute<span class="cnt" id="cntToday"></span></button>
+  <button type="button" class="bn" role="tab" id="tabActive" data-view="active"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Aufgaben<span class="cnt" id="cntActive"></span></button>
+  <button type="button" class="bn" role="tab" id="tabLater" data-view="later"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Später<span class="cnt" id="cntLater"></span></button>
+  <button type="button" class="bn" role="tab" id="tabArchive" data-view="archive"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Erledigt<span class="cnt" id="cntArchive"></span></button>
+</div></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAction" hidden></button></div>
 
 <!-- Listen-Vorlagen -->
@@ -424,7 +453,9 @@
       <div class="syntax">
         <code>#tag</code> (auch <code>@tag</code>, <code>+tag</code>; mehrfach) · <code>(A)</code>/<code>(B)</code>/<code>(C)</code> = Hoch/Mittel/Niedrig<br>
         Wiederholen: <code>täglich</code> <code>wöchentlich</code> <code>monatlich</code> <code>jährlich</code> <code>rec:2w</code><br>
-        Fällig: <code>heute</code> <code>morgen</code> <code>übermorgen</code> <code>freitag</code> <code>+3t</code> <code>+2w</code> <code>24.12.</code> <code>2026-12-24</code>
+        Fällig: <code>heute</code> <code>morgen</code> <code>übermorgen</code> <code>freitag</code> <code>+3t</code> <code>+2w</code> <code>24.12.</code> <code>2026-12-24</code> <code>bis 31.05.</code><br>
+        Erst später zeigen: <code>ab 01.03.</code> <code>ab +3m</code> <code>ab ostern-3w</code><br>
+        Feste: <code>ostern</code> <code>pfingsten</code> <code>himmelfahrt</code> <code>advent</code> <code>weihnachten</code> <code>muttertag</code> … mit Abstand wie <code>-3w</code> <code>+1t</code>
       </div>
       <div class="preview" id="quickPreview"></div>
     </div>
@@ -462,6 +493,15 @@
             <option>Niedrig</option>
           </select>
         </div>
+      </div>
+      <div class="field">
+        <label for="fStart">👁 Sichtbar ab <span class="hint" style="display:inline">– bis dahin unter „Später“</span></label>
+        <input type="date" id="fStart">
+        <div class="due-quick" id="startQuick">
+          <button type="button" data-d="7">+1 Woche</button><button type="button" data-m="1">+1 Monat</button>
+          <button type="button" data-m="3">+3 Monate</button><button type="button" data-d="">✕</button>
+        </div>
+        <div class="hint" id="anchorHint" hidden></div>
       </div>
       <div class="field">
         <label for="fRec">Wiederholen</label>
@@ -921,7 +961,9 @@ function canon(d){
 const LS_UI = 'taskmanager_ui';
 const LS_THEME = 'taskmanager_theme';
 const ui = loadUi();
-let view = ui.view==='archive' ? 'archive' : 'active';
+const VIEWS = ['today','active','later','archive'];
+let view = VIEWS.includes(ui.view) ? ui.view : 'active';
+let selDay = null;            // Heute-Ansicht: gewählter Tag der Wochenleiste (null = heute)
 let sortBy = ['due','prio','name','created'].includes(ui.sortBy) ? ui.sortBy : 'due';
 let searchTerm = '';
 let activeFilters = { tags:new Set((ui.tags||[]).filter(t=>data.tags.includes(t))) };
@@ -962,6 +1004,76 @@ function relDue(d){
 }
 function shortName(n){ return n.length>40 ? n.slice(0,38)+'…' : n; }
 function addDays(n){ const d=todayStart(); d.setDate(d.getDate()+n); return toDateStr(d); }
+function shiftDate(dateStr, n){ const d=new Date(dateStr+'T00:00:00'); d.setDate(d.getDate()+n); return toDateStr(d); }
+function dateDiff(a, b){ return Math.round((new Date(a+'T00:00:00')-new Date(b+'T00:00:00'))/86400000); }   // a − b in Tagen
+
+/* ---------- Sichtbar ab (Startdatum) ----------
+   Bis zum Startdatum steht eine Aufgabe unter „Später“ und nicht in den Listen. Was heute oder früher fällig ist,
+   wird nie versteckt. */
+function isDeferred(t){
+  if(t.done || !t.start) return false;
+  const today=addDays(0);
+  return t.start>today && !(t.due && t.due<=today);
+}
+
+/* ---------- Festtage ----------
+   Bewegliche Feste hängen an Ostern (Gaußsche Osterformel), die übrigen haben ein festes Datum oder eine Regel. */
+function easterDate(y){
+  const a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4, f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3);
+  const h=(19*a+b-d-g+15)%30, i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451);
+  const mon=Math.floor((h+l-7*m+114)/31), day=((h+l-7*m+114)%31)+1;
+  return `${y}-${pad(mon)}-${pad(day)}`;
+}
+const FEASTS = {
+  neujahr:['Neujahr', y=>`${y}-01-01`], valentinstag:['Valentinstag', y=>`${y}-02-14`],
+  rosenmontag:['Rosenmontag', y=>shiftDate(easterDate(y),-48)], aschermittwoch:['Aschermittwoch', y=>shiftDate(easterDate(y),-46)],
+  karfreitag:['Karfreitag', y=>shiftDate(easterDate(y),-2)], ostern:['Ostern', easterDate], ostermontag:['Ostermontag', y=>shiftDate(easterDate(y),1)],
+  muttertag:['Muttertag', y=>{ const d=new Date(y,4,1); return toDateStr(d.setDate(1+(7-d.getDay())%7+7)); }],   // 2. Sonntag im Mai
+  himmelfahrt:['Himmelfahrt', y=>shiftDate(easterDate(y),39)], pfingsten:['Pfingsten', y=>shiftDate(easterDate(y),49)],
+  pfingstmontag:['Pfingstmontag', y=>shiftDate(easterDate(y),50)], fronleichnam:['Fronleichnam', y=>shiftDate(easterDate(y),60)],
+  advent:['1. Advent', y=>{ const d=new Date(y,11,24); d.setDate(24-d.getDay()-21); return toDateStr(d); }],   // 4 Sonntage vor Weihnachten
+  nikolaus:['Nikolaus', y=>`${y}-12-06`], heiligabend:['Heiligabend', y=>`${y}-12-24`], weihnachten:['Weihnachten', y=>`${y}-12-24`],
+  silvester:['Silvester', y=>`${y}-12-31`],
+};
+const feastDate = (fest, y) => FEASTS[fest][1](y);
+/* Nächstes Vorkommen eines Festes (heute zählt noch) */
+function nextFeast(fest){ const today=addDays(0), y=todayStart().getFullYear(), d=feastDate(fest, y); return d>=today ? d : feastDate(fest, y+1); }
+/* „ostern“, „ostern-3w“, „pfingsten+1t“ → { date, fest, off } (off in Tagen) */
+function parseFeast(w){
+  const m=String(w||'').toLowerCase().replace(/[,;]$/,'').match(/^([a-zäöü]+)(?:([+-])(\d{1,3})([dtwm]))?$/);
+  if(!m || !FEASTS[m[1]]) return null;
+  const base=nextFeast(m[1]);
+  if(!m[2]) return { date:base, fest:m[1], off:0 };
+  const n=(m[2]==='-'?-1:1)*+m[3];
+  let date;
+  if(m[4]==='m'){ const d=new Date(base+'T00:00:00'); d.setMonth(d.getMonth()+n); date=toDateStr(d); }
+  else date=shiftDate(base, m[4]==='w' ? 7*n : n);
+  return { date, fest:m[1], off:dateDiff(date, base) };
+}
+/* Termine einer am Fest verankerten Aufgabe im Jahr y */
+function anchorDates(a, y){
+  const base=feastDate(a.fest, y), out={};
+  if(a.start!=null) out.start=shiftDate(base, a.start);
+  if(a.due!=null) out.due=shiftDate(base, a.due);
+  return out;
+}
+/* Passt der Anker noch zu Start- und Fälligkeitsdatum? (Sonst wurde von Hand umgestellt → Anker verwerfen) */
+function anchorFits(t){
+  const a=t.anchor; if(!a || !FEASTS[a.fest] || (a.start==null && a.due==null)) return false;
+  if((a.start!=null)!==!!t.start || (a.due!=null)!==!!t.due) return false;
+  const y=+(t.due||t.start).slice(0,4);
+  return [y-1, y, y+1].some(yy=>{ const d=anchorDates(a, yy); return (a.start==null || d.start===t.start) && (a.due==null || d.due===t.due); });
+}
+function anchorYear(t){
+  const y=+(t.due||t.start).slice(0,4);
+  return [y-1, y, y+1].find(yy=>{ const d=anchorDates(t.anchor, yy); return (d.due||d.start)===(t.due||t.start); });
+}
+function describeAnchor(a){
+  const off=a.due!=null ? a.due : a.start, name=FEASTS[a.fest]?.[0]||a.fest;
+  if(!off) return name;
+  const abs=Math.abs(off), unit = abs%7===0 ? (abs===7?'1 Woche':`${abs/7} Wochen`) : (abs===1?'1 Tag':`${abs} Tage`);
+  return `${unit} ${off<0?'vor':'nach'} ${name}`;
+}
 
 /* ---------- Wiederholung ----------
    Wie todo.txt: rec:1w = eine Woche nach dem Erledigen, rec:+1w = eine Woche nach dem bisherigen Fälligkeitsdatum.
@@ -1018,6 +1130,7 @@ function taskToTodoTxt(t){
   parts.push(t.name);
   (t.tags||[]).forEach(tg=> parts.push('@'+String(tg).replace(/\s+/g,'_')));
   if(t.due) parts.push('due:'+t.due);
+  if(t.start) parts.push('t:'+t.start);                 // todo.txt-Erweiterung „threshold“
   if(t.rec) parts.push('rec:'+t.rec);
   if(t.done && t.prio && PRIO_TO_LETTER[t.prio]) parts.push('pri:'+PRIO_TO_LETTER[t.prio]);
   return parts.join(' ');
@@ -1025,7 +1138,7 @@ function taskToTodoTxt(t){
 function todoTxtToTask(line){
   let s=(line||'').trim();
   if(!s || s.startsWith('#')) return null;
-  let done=false, doneAt=null, created=null, prio=null, due=null, rec=null;
+  let done=false, doneAt=null, created=null, prio=null, due=null, rec=null, start=null;
   const tags=[];
   if(/^x\s+/i.test(s)){
     done=true; s=s.replace(/^x\s+/i,'');
@@ -1045,6 +1158,7 @@ function todoTxtToTask(line){
     if((w[0]==='+' || w[0]==='@') && w.length>1){ const tg=w.slice(1); if(!tags.includes(tg)) tags.push(tg); }   // +Projekt wird zum Tag
     else if(/^due:\d{4}-\d{2}-\d{2}$/i.test(w)){ due=w.slice(4); }
     else if(/^rec:/i.test(w) && parseRec(w.slice(4))){ rec=parseRec(w.slice(4)).value; }
+    else if(/^t:\d{4}-\d{2}-\d{2}$/i.test(w)){ start=w.slice(2); }
     else if(/^pri:[A-Za-z]$/i.test(w)){ if(!prio) prio=LETTER_TO_PRIO[w.slice(4).toUpperCase()]||null; }
     else if(/^[a-zA-Z]+:[^\s]+$/.test(w)){ /* ignore */ }
     else nameWords.push(w);
@@ -1054,6 +1168,7 @@ function todoTxtToTask(line){
   const t={ id:uid(), name:name||'(ohne Titel)', due:due||null, prio:prio||'Mittel',
     tags, done, doneAt:done?(doneAt||Date.now()):null, created:created||Date.now() };
   if(rec) t.rec=rec;
+  if(start) t.start=start;
   return t;
 }
 function buildTodoTxt(){ return data.tasks.map(taskToTodoTxt).join('\n') + (data.tasks.length?'\n':''); }
@@ -1234,13 +1349,65 @@ function dueGroup(t){
   const n=dayDiff(t.due);
   return n<0?'overdue': n===0?'today': n===1?'tomorrow': n<7?'week':'later';
 }
-const GROUPS = [['overdue','Überfällig'],['today','Heute'],['tomorrow','Morgen'],['week','Nächste 7 Tage'],['later','Später'],['none','Ohne Datum']];
+const GROUPS = [['overdue','Überfällig'],['today','Heute'],['tomorrow','Morgen'],['week','Nächste 7 Tage'],['later','Später fällig'],['none','Ohne Datum']];
 
+const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const isTodayTask = t => !t.done && !isDeferred(t) && !t.quick && t.due && t.due<=addDays(0);
+function addGroup(key, label, tasks, extra){
+  if(!tasks.length) return;
+  const h=document.createElement('div'); h.className='group-h '+key;
+  h.innerHTML=`${label} <span class="n">${tasks.length}</span>`;
+  if(extra) h.appendChild(extra);
+  listEl.appendChild(h);
+  tasks.forEach(t=>listEl.appendChild(taskCard(t)));
+}
+function allToTodayBtn(g){
+  const b=document.createElement('button'); b.type='button'; b.className='gh-btn'; b.textContent='Alle auf heute';
+  b.onclick=()=>postpone(g.map(t=>t.id), addDays(0));
+  return b;
+}
+/* Kopf der Heute-Ansicht: Begrüßung, Fortschritt, Wochenleiste */
+function renderTodayHead(){
+  const el=$('todayHead'); el.hidden = view!=='today';
+  if(view!=='today') return;
+  const now=new Date(), h=now.getHours(), today=addDays(0);
+  const [cls, greet] = h<5 ? ['t-night','Gute Nacht'] : h<11 ? ['t-morning','Guten Morgen'] : h<17 ? ['t-day','Guten Tag'] : h<22 ? ['t-evening','Guten Abend'] : ['t-night','Gute Nacht'];
+  const open=data.tasks.filter(isTodayTask).length;
+  const doneToday=data.tasks.filter(t=>t.done && !t.quick && toDateStr(t.doneAt)===today).length;
+  const total=open+doneToday;
+  const datum=now.toLocaleDateString('de-DE',{ weekday:'long', day:'numeric', month:'long' });
+  const status = !total ? 'nichts geplant' : `${doneToday} von ${total} erledigt`;
+  let week='';
+  for(let i=0; i<7; i++){
+    const d=addDays(i), dt=new Date(d+'T00:00:00');
+    const n=data.tasks.filter(t=>!t.done && !t.quick && t.due && (i===0 ? t.due<=d : t.due===d)).length;
+    const on=(selDay||today)===d;
+    week+=`<button type="button" class="wd${i===0?' today':''}${on?' active':''}${[0,6].includes(dt.getDay())?' we':''}" data-day="${d}"
+      aria-pressed="${on}" aria-label="${dt.toLocaleDateString('de-DE',{weekday:'long', day:'numeric', month:'long'})}: ${n} Aufgaben">
+      <span class="wd-n">${i===0?'Heute':dt.toLocaleDateString('de-DE',{weekday:'short'}).replace('.','')}</span>
+      <span class="wd-d">${dt.getDate()}</span><span class="wd-dots">${'•'.repeat(Math.min(n,3))}</span></button>`;
+  }
+  el.innerHTML=`<div class="today-card ${cls}"><div class="tc-title">${greet}</div>
+      <div class="tc-sub">${datum} · ${status}</div>
+      ${total ? `<div class="tc-bar"><div style="width:${Math.round(100*doneToday/total)}%"></div></div>` : ''}</div>
+    <div class="week">${week}</div>`;
+  el.querySelectorAll('.wd').forEach(b=>b.onclick=()=>{ selDay = b.dataset.day===today ? null : b.dataset.day; render(); });
+}
 function render(){
   pushWidget(); scheduleReminderSync();
-  $('cntActive').textContent = data.tasks.filter(t=>!t.done).length;
-  $('cntArchive').textContent = data.tasks.filter(t=>t.done).length;
-  let items = data.tasks.filter(t => view==='archive' ? t.done : !t.done);
+  const today=addDays(0);
+  if(selDay && selDay<=today) selDay=null;
+  const openTasks=data.tasks.filter(t=>!t.done);
+  $('cntToday').textContent = openTasks.filter(isTodayTask).length || '';
+  $('cntToday').classList.toggle('hot', openTasks.some(t=>isTodayTask(t) && t.due<today));
+  $('cntActive').textContent = openTasks.filter(t=>!isDeferred(t)).length || '';
+  $('cntLater').textContent = openTasks.filter(isDeferred).length || '';
+  $('cntArchive').textContent = data.tasks.filter(t=>t.done).length || '';
+  renderTodayHead();
+  let items = data.tasks.filter(t => view==='archive' ? t.done
+    : view==='later' ? isDeferred(t)
+    : view==='today' ? !t.done && !isDeferred(t) && (selDay ? !t.quick && t.due===selDay : t.quick || (t.due && t.due<=today))
+    : !t.done && (!isDeferred(t) || searchTerm));                    // Suche findet auch Zurückgestelltes
   if(searchTerm){
     const q = searchTerm.toLowerCase();
     items = items.filter(t =>
@@ -1249,18 +1416,23 @@ function render(){
       (t.tags||[]).some(tag=>tag.toLowerCase().includes(q)));
   }
   if(activeFilters.tags.size) items = items.filter(t => (t.tags||[]).some(tag=>activeFilters.tags.has(tag)));
-  const chain = SORTS[sortBy] || SORTS.due;
+  const chain = view==='later' ? [(a,b)=>a.start.localeCompare(b.start), cmpDue, cmpPrio, cmpName] : SORTS[sortBy] || SORTS.due;
   items.sort((a,b)=>{ for(const c of chain){ const r=c(a,b); if(r) return r; } return 0; });
   listEl.innerHTML='';
-  $('quickAddBox').style.display = view==='active' ? '' : 'none';
+  const qa=$('quickAdd');
+  $('quickAddBox').style.display = view==='active' || view==='today' ? '' : 'none';
+  qa.placeholder = view==='today' && selDay ? `Aufgabe für ${relDue(selDay)} … (Enter)` : 'Schnellaufgabe … (Enter)';
   if(!items.length){
     const filtered = searchTerm || activeFilters.tags.size;
     listEl.innerHTML = `<div class="empty">${filtered ? 'Keine Aufgaben passen zu Suche oder Filter.'
-      : view==='archive' ? 'Noch keine erledigten Aufgaben.' : 'Keine offenen Aufgaben. Lege mit + eine neue an!'}</div>`;
+      : view==='archive' ? 'Noch keine erledigten Aufgaben.'
+      : view==='later' ? 'Nichts zurückgestellt.<br><br><small>Aufgaben, die erst später wichtig werden, bekommen ein Datum bei „👁 Sichtbar ab“ –<br>oder in der Schnelleingabe z. B. <code>ab 01.03.</code> oder <code>ab ostern-3w</code>.<br>Bis dahin warten sie hier und tauchen dann von selbst auf.</small>'
+      : view==='today' ? (selDay ? `Für ${relDue(selDay)} ist nichts fällig.` : 'Für heute ist nichts fällig. 🎉')
+      : 'Keine offenen Aufgaben. Lege mit + eine neue an!'}</div>`;
     return;
   }
   // Schnellaufgaben stehen oben in einem eigenen, kompakten Abschnitt (in der Reihenfolge des Anlegens)
-  if(view==='active'){
+  if(view==='active' || view==='today'){
     const quick=items.filter(t=>t.quick).sort((a,b)=>a.created-b.created);
     if(quick.length){
       const h=document.createElement('div'); h.className='group-h qsec';
@@ -1270,19 +1442,23 @@ function render(){
       items=items.filter(t=>!t.quick);
     }
   }
-  if(view==='active' && sortBy==='due'){
+  if(view==='today'){
+    if(selDay) addGroup('today', new Date(selDay+'T00:00:00').toLocaleDateString('de-DE',{ weekday:'long', day:'numeric', month:'long' }), items);
+    else{
+      const over=items.filter(t=>t.due<today);
+      addGroup('overdue', 'Überfällig', over, allToTodayBtn(over));
+      addGroup('today', 'Heute', items.filter(t=>t.due===today));
+    }
+  }else if(view==='later'){
+    // nach Monat, ab dem die Aufgabe wieder auftaucht
+    const months=new Map();
+    items.forEach(t=>{ const k=t.start.slice(0,7); months.has(k) ? months.get(k).push(t) : months.set(k, [t]); });
+    months.forEach((g, k)=>addGroup('deferred', `ab ${MONTHS[+k.slice(5)-1]} ${k.slice(0,4)}`, g));
+  }else if(view==='active' && sortBy==='due'){
     // Nach Fälligkeit gruppiert: Überfällig, Heute, Morgen, …
     GROUPS.forEach(([key,label])=>{
-      const g=items.filter(t=>dueGroup(t)===key); if(!g.length) return;
-      const h=document.createElement('div'); h.className='group-h '+key;
-      h.innerHTML=`${label} <span class="n">${g.length}</span>`;
-      if(key==='overdue'){
-        const b=document.createElement('button'); b.type='button'; b.className='gh-btn'; b.textContent='Alle auf heute';
-        b.onclick=()=>postpone(g.map(t=>t.id), addDays(0));
-        h.appendChild(b);
-      }
-      listEl.appendChild(h);
-      g.forEach(t=>listEl.appendChild(taskCard(t)));
+      const g=items.filter(t=>dueGroup(t)===key);
+      addGroup(key, label, g, key==='overdue' && g.length ? allToTodayBtn(g) : null);
     });
   }else{
     items.forEach(t=>listEl.appendChild(taskCard(t)));
@@ -1302,7 +1478,9 @@ function taskCard(t){
   // offene Aufgaben: Datum antippen = verschieben
   const dueBadge = !t.due ? '' : t.done ? `<span class="badge due" title="${fmtDate(t.due)}">📅 ${relDue(t.due)}</span>`
     : `<button type="button" class="badge due${overdue?' overdue':''}" data-act="postpone" title="${fmtDate(t.due)} – verschieben">📅 ${relDue(t.due)}</button>`;
-  const recBadge = (t.rec ? `<span class="badge rec" title="Wiederholt sich ${describeRec(t.rec)}">🔁 ${describeRec(t.rec)}</span>` : '')
+  const anchored = t.rec && anchorFits(t) ? ` · ${describeAnchor(t.anchor)}` : '';
+  const recBadge = (t.rec ? `<span class="badge rec" title="Wiederholt sich ${describeRec(t.rec)}${anchored}">🔁 ${describeRec(t.rec)}${anchored}</span>` : '')
+    + (isDeferred(t) ? `<span class="badge start" title="Bis dahin unter „Später“">👁 ab ${fmtDate(t.start)}</span>` : '')
     + (t.remind && !t.done ? `<span class="badge remind${new Date(t.remind)<new Date()?' past':''}" title="Erinnerung">🔔 ${fmtRemind(t.remind)}</span>` : '');
   const tagBadges = (t.tags||[]).map(tg=>`<span class="badge tag">#${escapeHtml(tg)}</span>`).join('');
   const note = t.note ? `<div class="tnote">${escapeHtml(t.note)}</div>` : '';
@@ -1384,14 +1562,34 @@ function setDone(t, done){
   return done ? spawnNext(t) : null;
 }
 /* Wiederkehrende Aufgabe erledigt → nächste anlegen */
+/* Termine der nächsten Wiederholung: { due, start } */
+function nextDates(t){
+  const r=parseRec(t.rec); if(!r) return null;
+  const today=addDays(0);
+  // am Fest verankert (z. B. „3 Wochen vor Ostern“, jährlich): im nächsten Jahr mit demselben Abstand zum Fest
+  if(r.unit==='y' && anchorFits(t)){
+    let y=anchorYear(t)+r.n, d=anchorDates(t.anchor, y), k=0;
+    while((d.due||d.start)<=today && k++<100){ y+=r.n; d=anchorDates(t.anchor, y); }
+    return { due:d.due||null, start:d.start||null };
+  }
+  // nur ein Startdatum: das Startdatum wandert
+  if(!t.due && t.start){
+    let k=1, s=addInterval(t.start, r.n, r.unit);
+    while(s<=today && k<5000) s=addInterval(t.start, r.n*(++k), r.unit);
+    return { due:null, start:s };
+  }
+  const due=nextDue(t);
+  return { due, start: t.start && t.due ? shiftDate(t.start, dateDiff(due, t.due)) : null };   // Startdatum behält seinen Abstand
+}
 function spawnNext(t){
-  if(!parseRec(t.rec)) return null;
-  const due=nextDue(t), id2=`${t.id.split('~')[0]}~${due}`;
+  const nd=nextDates(t); if(!nd) return null;
+  const due=nd.due, id2=`${t.id.split('~')[0]}~${due||nd.start}`;
   if(data.tasks.some(x=>x.id===id2)) return null;
   const spawned={ ...t, id:id2, due, done:false, doneAt:null, created:Date.now() };
+  if(nd.start) spawned.start=nd.start; else delete spawned.start;
   delete spawned.updatedAt;
   // Erinnerung behält ihren Abstand zum Fälligkeitsdatum (z. B. „am Vortag 18 Uhr“)
-  if(t.remind && t.due){
+  if(t.remind && t.due && due){
     const r=new Date(t.remind); r.setDate(r.getDate()+Math.round((new Date(due+'T00:00:00')-new Date(t.due+'T00:00:00'))/86400000));
     spawned.remind=localDateTime(r);
   }else delete spawned.remind;
@@ -1405,7 +1603,7 @@ function toggleDone(id){
   const spawned=setDone(t, !t.done);
   save(); render();
   const msg = !t.done ? `„${shortName(t.name)}" wieder geöffnet`
-    : spawned ? `Erledigt ✓ – nächstes Mal ${relDue(spawned.due)}` : `„${shortName(t.name)}" erledigt ✓`;
+    : spawned ? `Erledigt ✓ – nächstes Mal ${spawned.due ? relDue(spawned.due) : 'ab '+fmtDate(spawned.start)}` : `„${shortName(t.name)}" erledigt ✓`;
   toast(msg, { onAction:()=>{
     const x=data.tasks.find(y=>y.id===id); if(!x) return;
     Object.assign(x, prev);
@@ -1519,24 +1717,34 @@ function addFromText(text, created=Date.now()){
     const x=findTemplate(p.tpl);
     if(x){
       const t=taskFromTemplate(x, { due:p.due, prio:p.prio, tags:p.tags, created, name:p.name });
+      applyQuickExtras(t, p);
       save(); renderFilters(); render();
       return t;
     }
   }
-  const plain = !p.due && !p.prio && !p.tags.length && !p.rec;
+  const plain = !p.due && !p.prio && !p.tags.length && !p.rec && !p.start;
   const t={ id:uid(), name: plain ? raw : (p.name||raw), due:p.due, prio:p.prio||'Mittel', tags:p.tags,
     done:false, doneAt:null, created };
   if(plain) t.quick=true;
   if(p.rec) t.rec=p.rec;
+  applyQuickExtras(t, p);
   p.tags.forEach(tg=>{ if(!data.tags.includes(tg)) data.tags.push(tg); });
   data.tasks.push(t);
   save(); renderFilters(); render();
   return t;
 }
+/* Startdatum und Fest-Anker aus der Schnelleingabe übernehmen */
+function applyQuickExtras(t, p){
+  if(p.start) t.start=p.start;
+  if(p.anchor){ t.anchor={ ...p.anchor }; if(!anchorFits(t)) delete t.anchor; }
+}
 function submitQuickAdd(){
   const t=addFromText($('quickAdd').value); if(!t) return;
+  // Heute-Ansicht mit gewähltem Tag: ohne eigenes Datum wird die Aufgabe an diesem Tag fällig
+  if(view==='today' && selDay && !t.due){ t.due=selDay; delete t.quick; save(); render(); }
   $('quickAdd').value='';
-  if(!t.quick) toast(`„${shortName(t.name)}" angelegt`+(t.due?` · ${relDue(t.due)}`:''));
+  if(isDeferred(t)) toast(`„${shortName(t.name)}" liegt unter „Später“ – sichtbar ab ${fmtDate(t.start)}`);
+  else if(!t.quick) toast(`„${shortName(t.name)}" angelegt`+(t.due?` · ${relDue(t.due)}`:''));
 }
 
 /* Android: Eingaben aus dem Schnelleingabe-Dialog (Verknüpfung, Kachel, Widget, Teilen) übernehmen */
@@ -1560,7 +1768,7 @@ async function importQuickInbox(){
    rechnet das Widget selbst nach dem aktuellen Datum aus – so stimmt es auch, wenn die App tagelang nicht geöffnet wird. */
 let lastWidgetData='';
 function widgetPayload(){
-  const open=data.tasks.filter(t=>!t.done), horizon=addDays(7);
+  const open=data.tasks.filter(t=>!t.done && !isDeferred(t)), horizon=addDays(7);
   const items=open.filter(t=>t.quick || (t.due && t.due<=horizon))
     .sort((a,b)=>(b.quick?1:0)-(a.quick?1:0) || cmpDue(a,b) || a.created-b.created)
     .slice(0, 100)
@@ -1643,36 +1851,60 @@ function parseDateWord(w){
   }
   return null;
 }
+/* Datum oder Fest: „morgen“, „24.12.“, „ostern-3w“. Ein Fest allein („ostern“) nur nach ab/bis,
+   damit „Urlaub über Ostern planen“ nicht zum Termin wird. */
+function quickDate(w, plainFeast){
+  const d=parseDateWord(w); if(d) return { date:d };
+  const f=parseFeast(w);
+  return f && (plainFeast || /[+-]/.test(w)) ? f : null;
+}
 function parseQuick(text){
-  let due=null, prio=null, rec=null, tpl=null; const tags=[], nameWords=[];
-  for(const w of (text||'').split(/\s+/).filter(Boolean)){
+  let due=null, prio=null, rec=null, tpl=null, start=null, anchor=null; const tags=[], nameWords=[];
+  const words=(text||'').split(/\s+/).filter(Boolean);
+  const takeDate=(kind, d)=>{
+    if(kind==='start') start=d.date; else due=d.date;
+    if(d.fest && (!anchor || anchor.fest===d.fest)){ anchor=anchor||{ fest:d.fest }; anchor[kind]=d.off; }
+  };
+  for(let i=0; i<words.length; i++){
+    const w=words[i], lw=w.toLowerCase();
     const pm=w.match(/^\(([A-Ca-c])\)$/);
     if(pm && !prio){ prio=LETTER_TO_PRIO[pm[1].toUpperCase()]; continue; }
-    const lw=w.toLowerCase();
     if(!rec && REC_WORDS[lw]){ rec=REC_WORDS[lw]; continue; }
     if(!rec && lw.startsWith('rec:') && parseRec(lw.slice(4))){ rec=parseRec(lw.slice(4)).value; continue; }
-    const d=!due && parseDateWord(w);
-    if(d){ due=d; continue; }
+    // „ab DATUM“ / „ab:DATUM“ = sichtbar ab, „bis DATUM“ / „bis:DATUM“ = fällig
+    const pre=lw.match(/^(ab|bis):(.+)$/), kw=pre ? pre[1] : (lw==='ab'||lw==='bis') && i+1<words.length ? lw : null;
+    if(kw && !(kw==='ab' ? start : due)){
+      const d=quickDate(pre ? w.slice(kw.length+1) : words[i+1], true);
+      if(d){ takeDate(kw==='ab' ? 'start' : 'due', d); if(!pre) i++; continue; }
+    }
+    const d=!due && quickDate(w, false);
+    if(d){ takeDate('due', d); continue; }
     if(w.length>1 && w[0]==='!' && !tpl){ tpl=w.slice(1); continue; }
     if(w.length>1 && '#@+'.includes(w[0])){ const tg=w.slice(1); if(!tags.includes(tg)) tags.push(tg); continue; }
     nameWords.push(w);
   }
-  return tpl ? { name:nameWords.join(' '), due, prio, tags, rec, tpl } : { name:nameWords.join(' '), due, prio, tags, rec };
+  const out={ name:nameWords.join(' '), due, prio, tags, rec };
+  if(start) out.start=start;
+  if(anchor) out.anchor=anchor;
+  if(tpl) out.tpl=tpl;
+  return out;
 }
 function syncQuickToFields(){
   const parsed = parseQuick($('fQuick').value);
   $('fName').value = parsed.name; $('fDue').value = parsed.due||''; $('fPrio').value = parsed.prio||'Mittel';
+  $('fStart').value = parsed.start||''; modalAnchor = parsed.anchor||null; showAnchorHint();
   $('fTags').value = parsed.tags.join(', ');
   refreshRecSelect(parsed.rec);
   renderQuickPreview(parsed);
 }
 function renderQuickPreview(parsed){
   const pv = $('quickPreview');
-  if(!parsed.name && !parsed.tags.length && !parsed.due && !parsed.prio && !parsed.rec){ pv.innerHTML=''; return; }
+  if(!parsed.name && !parsed.tags.length && !parsed.due && !parsed.prio && !parsed.rec && !parsed.start){ pv.innerHTML=''; return; }
   const prio = parsed.prio || 'Mittel';
   let html = `<div class="pv-name">${escapeHtml(parsed.name||'(kein Name)')}</div>`;
   html += `<span class="badge prio-${prio}">${prioIcon(prio)} ${prio}</span>`;
   if(parsed.due) html += `<span class="badge due">📅 ${relDue(parsed.due)} · ${fmtDate(parsed.due)}</span>`;
+  if(parsed.start) html += `<span class="badge start">👁 ab ${fmtDate(parsed.start)}</span>`;
   if(parsed.rec) html += `<span class="badge rec">🔁 ${describeRec(parsed.rec)}</span>`;
   parsed.tags.forEach(tg=>{ html += `<span class="badge tag">#${escapeHtml(tg)}${data.tags.includes(tg)?'':' •neu'}</span>`; });
   pv.innerHTML = html;
@@ -1693,6 +1925,7 @@ function openTask(id, opts={}){
     $('taskModalTitle').textContent='Aufgabe bearbeiten';
     $('quickBox').style.display='none'; $('toggleDetails').style.display='none'; $('detailsBox').classList.add('show');
     $('taskId').value=t.id; $('fName').value=t.name; $('fDue').value=t.due||''; $('fPrio').value=t.prio;
+    $('fStart').value=t.start||''; modalAnchor=t.anchor||null;
     $('fTags').value=(t.tags||[]).join(', '); $('fNote').value=t.note||'';
     refreshRecSelect(t.rec); setQuickMode(!!t.quick); setRemindField(t.remind||'');
     $('deleteTaskBtn').style.display='';
@@ -1703,16 +1936,26 @@ function openTask(id, opts={}){
     $('taskModalTitle').textContent='Neue Aufgabe';
     $('quickBox').style.display='block'; $('toggleDetails').style.display='block'; $('detailsBox').classList.remove('show');
     $('taskId').value=''; $('fName').value=''; $('fDue').value=''; $('fPrio').value='Mittel';
+    $('fStart').value=opts.start||''; modalAnchor=null;
     $('fTags').value=''; $('fNote').value=''; refreshRecSelect(''); setQuickMode(false); setRemindField('');
     $('deleteTaskBtn').style.display='none';
     $('fClRow').style.display='none';
     refreshTplSelect(opts.tpl||'');
     if(opts.tpl){ const x=data.templates.find(y=>y.id===opts.tpl); if(x){ $('detailsBox').classList.add('show'); $('fName').value=x.name; } }
   }
+  showAnchorHint();
   $('taskOverlay').classList.add('show');
   if(!id) setTimeout(()=>$('fQuick').focus(), 50);   // beim Bearbeiten keine Tastatur aufpoppen lassen
 }
 function closeTask(){ $('taskOverlay').classList.remove('show'); }
+let modalAnchor=null;
+/* Hinweis „jährlich 3 Wochen vor Ostern“, solange Start/Fälligkeit zum Fest passen */
+function showAnchorHint(){
+  const probe={ anchor:modalAnchor, start:$('fStart').value||null, due:$('fDue').value||null };
+  const ok=anchorFits(probe), h=$('anchorHint');
+  h.hidden=!ok;
+  if(ok) h.textContent=`Am Fest verankert: ${describeAnchor(modalAnchor)}. Mit „jährlich“ wandert die Aufgabe jedes Jahr mit.`;
+}
 function saveTask(){
   if($('quickBox').style.display!=='none' && $('fQuick').value.trim()){ syncQuickToFields(); }
   const name = $('fName').value.trim();
@@ -1734,12 +1977,17 @@ function saveTask(){
   const rec=parseRec($('fRec').value)?.value;
   if(rec) task.rec=rec; else delete task.rec;
   if($('fRemindOn').checked && $('fRemind').value) task.remind=$('fRemind').value; else delete task.remind;
+  const start=$('fStart').value||null;
+  if(start) task.start=start; else delete task.start;
+  if(modalAnchor) task.anchor={ ...modalAnchor };
+  if(!anchorFits(task)) delete task.anchor;              // Datum von Hand geändert → kein Fest-Bezug mehr
   if($('fIsQuick').checked){                                   // Schnellaufgabe: alles außer dem Text entfällt
     Object.assign(task, { due:null, prio:'Mittel', tags:[], quick:true });
-    delete task.note; delete task.rec; delete task.remind;
+    delete task.note; delete task.rec; delete task.remind; delete task.start; delete task.anchor;
   }else delete task.quick;
   if(task.checklist) delete task.quick;
   save(); closeTask(); renderFilters(); render();
+  if(!existing && isDeferred(task)) toast(`„${shortName(task.name)}" liegt unter „Später“ – sichtbar ab ${fmtDate(task.start)}`);
 }
 
 /* ---------- Listen: Vorlagen und Checklisten ---------- */
@@ -2163,6 +2411,7 @@ async function archiveOldTasks(cfg, segs){
    Jede Aufgabe ist dort ein VTODO; die UID ist die Aufgaben-ID. Zuordnung der Felder:
      Name ↔ SUMMARY · Notiz ↔ DESCRIPTION · Fällig ↔ DUE · Priorität ↔ PRIORITY (Hoch 1–4, Mittel 0/5, Niedrig 6–9)
      Tags ↔ CATEGORIES · Erledigt ↔ STATUS/COMPLETED · Schnellaufgabe und Wiederholung ↔ X-AUFGABEN-QUICK / X-AUFGABEN-REC
+     Sichtbar ab ↔ DTSTART (X-AUFGABEN-START, wenn es nicht vor der Fälligkeit liegt) · Fest-Anker ↔ X-AUFGABEN-ANCHOR
    Beim Zurückschreiben werden nur geänderte Felder ersetzt; alles andere (Erinnerungen, Unteraufgaben,
    Uhrzeiten …) bleibt, wie es in der Nextcloud steht.
    Pro Aufgabe merkt sich die App Adresse, ETag und den zuletzt abgeglichenen Stand (LS_CALDAV). Daran erkennt sie,
@@ -2312,20 +2561,33 @@ function todoFields(v){
   const tags=[];
   v.props.filter(p=>p.name==='CATEGORIES').flatMap(p=>icsList(p.value)).forEach(s=>{ const t=icsUnesc(s).trim(); if(t && !tags.includes(t)) tags.push(t); });
   const rawName=icsUnesc(val('SUMMARY')).replace(/\s*\n\s*/g,' ').trim();
-  return { uid:icsUnesc(val('UID')).trim(), rawName, dueProp:get('DUE'), dueInfo:due,
+  const dtstart=icsDate(get('DTSTART')), xstart=val('X-AUFGABEN-START').trim();
+  const start=dtstart?.date || (/^\d{4}-\d{2}-\d{2}$/.test(xstart) ? xstart : null);
+  return { uid:icsUnesc(val('UID')).trim(), rawName, dueProp:get('DUE'), dueInfo:due, startProp:get('DTSTART'), startInfo:dtstart,
     doneAt:completed?.ts||null, created:icsDate(get('CREATED'))?.ts||null,
     lastMod:(icsDate(get('LAST-MODIFIED'))||icsDate(get('DTSTAMP')))?.ts||0,
     proj:{ name:rawName||'(ohne Titel)', note:icsUnesc(val('DESCRIPTION')).trim(), due:due?.date||null,
       prio: pr>=1&&pr<=4 ? 'Hoch' : pr>=6 ? 'Niedrig' : 'Mittel', tags,
       done: status==='COMPLETED' || status==='CANCELLED' || (!!completed && !status),
-      quick: val('X-AUFGABEN-QUICK').trim()==='1', rec: parseRec(val('X-AUFGABEN-REC'))?.value||'' } };
+      quick: val('X-AUFGABEN-QUICK').trim()==='1', rec: parseRec(val('X-AUFGABEN-REC'))?.value||'',
+      start, anchor: anchorStr(anchorParse(val('X-AUFGABEN-ANCHOR').trim())) } };
+}
+/* Fest-Anker als Text für die Nextcloud: „ostern;-21;-7“ (Abstand Start; Abstand Fälligkeit) */
+function anchorStr(a){ return a && FEASTS[a.fest] ? `${a.fest};${a.start??''};${a.due??''}` : ''; }
+function anchorParse(v){
+  const m=String(v||'').match(/^([a-zäöü]+);(-?\d*);(-?\d*)$/); if(!m || !FEASTS[m[1]]) return null;
+  const a={ fest:m[1] }; if(m[2]!=='') a.start=+m[2]; if(m[3]!=='') a.due=+m[3];
+  return a;
 }
 /* Die Felder einer Aufgabe, die mit der Nextcloud abgeglichen werden */
 function calProj(t){
   return { name:(t.name||'').replace(/\s*\n\s*/g,' ').trim()||'(ohne Titel)', note:(t.note||'').trim(), due:t.due||null, prio:PRIO_ORDER[t.prio]!==undefined?t.prio:'Mittel',
-    tags:[...new Set((t.tags||[]).map(s=>String(s).trim()).filter(Boolean))], done:!!t.done, quick:!!t.quick, rec:parseRec(t.rec)?.value||'' };
+    tags:[...new Set((t.tags||[]).map(s=>String(s).trim()).filter(Boolean))], done:!!t.done, quick:!!t.quick, rec:parseRec(t.rec)?.value||'',
+    start:t.start||null, anchor:anchorStr(t.anchor) };
 }
-const projKey = p=>JSON.stringify([p.name,p.note,p.due,p.prio,[...p.tags].sort(),p.done,p.quick,p.rec]);
+// Startdatum/Anker nur, wenn gesetzt – so bleiben die Fingerabdrücke älterer Aufgaben gleich
+const projKey = p=>JSON.stringify([p.name,p.note,p.due,p.prio,[...p.tags].sort(),p.done,p.quick,p.rec,
+  ...(p.start||p.anchor ? [p.start||null, p.anchor||''] : [])]);
 function calHash(t){   // kurzer Fingerabdruck (cyrb53) statt des ganzen Textes
   const s=projKey(calProj(t)); let h1=0xdeadbeef, h2=0x41c6ce57;
   for(let i=0; i<s.length; i++){ const c=s.charCodeAt(i); h1=Math.imul(h1^c,2654435761); h2=Math.imul(h2^c,1597334677); }
@@ -2334,12 +2596,20 @@ function calHash(t){   // kurzer Fingerabdruck (cyrb53) statt des ganzen Textes
   return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);
 }
 /* Fälligkeit schreiben: Hatte die Aufgabe in der Nextcloud eine Uhrzeit, bleibt sie erhalten */
-function dueLine(f, date){
-  const ymd=date.replace(/-/g,''), i=f.dueInfo;
-  if(!i || !i.time) return 'DUE;VALUE=DATE:'+ymd;
-  if(!i.utc) return `DUE${f.dueProp.params}:${ymd}${i.time}`;
-  const old=new Date(i.ts), d=new Date(date+'T00:00:00'); d.setHours(old.getHours(), old.getMinutes(), old.getSeconds());
-  return 'DUE:'+icsUtc(d.getTime());
+function dateLine(name, info, prop, date){
+  const ymd=date.replace(/-/g,'');
+  if(!info || !info.time) return `${name};VALUE=DATE:${ymd}`;
+  if(!info.utc) return `${name}${prop.params}:${ymd}${info.time}`;
+  const old=new Date(info.ts), d=new Date(date+'T00:00:00'); d.setHours(old.getHours(), old.getMinutes(), old.getSeconds());
+  return `${name}:`+icsUtc(d.getTime());
+}
+const dueLine = (f, date) => dateLine('DUE', f.dueInfo, f.dueProp, date);
+/* Startdatum: als DTSTART, solange es vor der Fälligkeit liegt (sonst lehnt CalDAV ab) – andernfalls in X-AUFGABEN-START.
+   Hat die Fälligkeit eine Uhrzeit, bekommt DTSTART dieselbe Form (beide müssen vom gleichen Typ sein). */
+function startLines(f, want){
+  if(!want.start) return [];
+  if(want.due && want.start>=want.due) return ['X-AUFGABEN-START:'+want.start];
+  return [f.startInfo ? dateLine('DTSTART', f.startInfo, f.startProp, want.start) : dateLine('DTSTART', f.dueInfo, f.dueProp, want.start)];
 }
 /* Bestehendes VTODO mit dem Stand der Aufgabe überschreiben – nur Felder, die sich unterscheiden */
 function todoPatch(text, t, now=Date.now()){
@@ -2355,6 +2625,10 @@ function todoPatch(text, t, now=Date.now()){
     want.done ? ['STATUS:COMPLETED','COMPLETED:'+icsUtc(t.doneAt||now),'PERCENT-COMPLETE:100'] : ['STATUS:NEEDS-ACTION']);
   if(cur.quick!==want.quick) set(['X-AUFGABEN-QUICK'], want.quick ? ['X-AUFGABEN-QUICK:1'] : []);
   if(cur.rec!==want.rec) set(['X-AUFGABEN-REC'], want.rec ? ['X-AUFGABEN-REC:'+want.rec] : []);
+  const inDtstart=!!f.startInfo, wantDtstart=!!want.start && !(want.due && want.start>=want.due);
+  if(cur.start!==want.start || (want.start && inDtstart!==wantDtstart))
+    set(['DTSTART','X-AUFGABEN-START'], startLines(f, want));
+  if(cur.anchor!==want.anchor) set(['X-AUFGABEN-ANCHOR'], want.anchor ? ['X-AUFGABEN-ANCHOR:'+want.anchor] : []);
   set(['LAST-MODIFIED','DTSTAMP'], ['LAST-MODIFIED:'+icsUtc(now),'DTSTAMP:'+icsUtc(now)]);
   const rm=new Set(v.props.filter(p=>drop.has(p.name)).map(p=>p.i)), out=[];
   v.lines.forEach((l,i)=>{ if(i===v.end) out.push(...add); if(!rm.has(i)) out.push(l); });
@@ -2372,6 +2646,8 @@ function todoApply(t, f){
   if(p.note) t.note=p.note; else delete t.note;
   if(p.quick) t.quick=true; else delete t.quick;
   if(p.rec) t.rec=p.rec; else delete t.rec;
+  if(p.start) t.start=p.start; else delete t.start;
+  const a=anchorParse(p.anchor); if(a) t.anchor=a; else delete t.anchor;
   p.tags.forEach(tg=>{ if(!data.tags.includes(tg)) data.tags.push(tg); });
   if(!was && t.done) spawnNext(t);        // in der Nextcloud abgehakt → nächste Wiederholung anlegen
 }
@@ -2895,8 +3171,7 @@ $('fIsQuick').onchange = e=>setQuickMode(e.target.checked);
 $('fRemindOn').onchange = e=>onRemindToggle(e.target.checked);
 $('deleteTaskBtn').onclick = ()=>{ const id=$('taskId').value; closeTask(); if(id) delTask(id); };
 $('themeSel').onchange = e=>{ try{ localStorage.setItem(LS_THEME, e.target.value); }catch(_){} applyTheme(); };
-$('tabActive').onclick = ()=>switchView('active');
-$('tabArchive').onclick = ()=>switchView('archive');
+document.querySelectorAll('.bn').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
 
 $('fQuick').addEventListener('input', syncQuickToFields);
 $('fQuick').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); saveTask(); } });
@@ -2919,12 +3194,18 @@ $('syncFile').onchange = $('syncTasks').onchange = syncFormToggle;
 $('syncTasksLoad').onclick = loadTaskLists;
 $('syncDisconnect').onclick = disconnectSync;
 $('syncStatus').onclick = ()=>syncNow({ manual:true });
-document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') scheduleSync(300); });
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ render(); scheduleSync(300); } });
 window.addEventListener('online', ()=>scheduleSync(300));
 
 $('ppCancel').onclick = closePostpone;
 $('ppDate').onchange = e=>{ if(e.target.value){ closePostpone(); postpone(postponeIds, e.target.value); } };
-$('dueQuick').onclick = e=>{ const b=e.target.closest('button'); if(b) $('fDue').value = b.dataset.d==='' ? '' : addDays(+b.dataset.d); };
+$('dueQuick').onclick = e=>{ const b=e.target.closest('button'); if(b){ $('fDue').value = b.dataset.d==='' ? '' : addDays(+b.dataset.d); showAnchorHint(); } };
+$('startQuick').onclick = e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  $('fStart').value = b.dataset.m ? addInterval(addDays(0), +b.dataset.m, 'm') : b.dataset.d==='' ? '' : addDays(+b.dataset.d);
+  showAnchorHint();
+};
+$('fStart').onchange = $('fDue').onchange = showAnchorHint;
 
 [ 'tplOverlay','tplEditOverlay','clOverlay','taskOverlay','settingsOverlay','manageOverlay','importOverlay','backupOverlay','syncOverlay','postponeOverlay','qrOverlay' ].forEach(id=>{
   $(id).addEventListener('click',e=>{ if(e.target.id===id){ $(id).classList.remove('show'); } });
@@ -2932,11 +3213,13 @@ $('dueQuick').onclick = e=>{ const b=e.target.closest('button'); if(b) $('fDue')
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeTask(); closeSettings(); closeManage(); $('importOverlay').classList.remove('show'); closeBackups(); closeSync(); closePostpone(); $('qrOverlay').classList.remove('show'); closeTplEdit(); closeChecklist(); closeTemplates(); } });
 
 function switchView(v){
+  if(v!==view) selDay=null;
   view=v; saveUi();
-  [['tabActive','active'],['tabArchive','archive']].forEach(([id,key])=>{
-    $(id).classList.toggle('active', v===key); $(id).setAttribute('aria-selected', v===key);
+  document.querySelectorAll('.bn').forEach(b=>{
+    const on=b.dataset.view===v; b.classList.toggle('active', on); b.setAttribute('aria-selected', on);
   });
   render();
+  window.scrollTo(0, 0);
 }
 
 /* ---------- Design (hell/dunkel) ---------- */

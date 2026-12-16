@@ -130,7 +130,8 @@ test('Heute-Ansicht: Begrüßung, Fortschritt, Wochenleiste, Aufgabe für andere
   await page.locator('.wd').first().click();
   await page.click('[aria-label="Als erledigt markieren: Zahnarzt anrufen"]');
   await expect(page.locator('.tc-sub')).toHaveText('Mittwoch, 16. Dezember · 2 von 4 erledigt');
-  // Ansicht wird gemerkt
+  // nach dem Neuladen wieder „Heute“
+  await page.click('#tabLater');
   await page.reload();
   await expect(page.locator('#todayHead .today-card')).toBeVisible();
   expect(errors).toEqual([]);

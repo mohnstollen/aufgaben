@@ -22,7 +22,7 @@ Gerät (Local Storage) – kein Konto, kein Tracking. Optional lassen sie sich �
 - Nach Fälligkeit **gruppiert**: Überfällig · Heute · Morgen · Nächste 7 Tage · Später fällig · Ohne Datum,
   mit relativen Angaben („heute“, „morgen“, „seit 2 Tagen“)
 - Sortieren nach Fälligkeit / Priorität / Name / Erstelldatum (bei Gleichstand nach Priorität bzw. Datum)
-- Filtern nach Tags, Live-Suche (auch in Notizen); Ansicht und Filter bleiben gespeichert
+- Filtern nach Tags, Live-Suche (auch in Notizen); Filter und Sortierung bleiben gespeichert, die App startet immer mit „Heute“
 - Antippen öffnet eine Aufgabe zum Bearbeiten
 - Auf dem Handy **wischen**: nach rechts = erledigt, nach links = löschen
 - Löschen und Abhaken lassen sich per **„Rückgängig“** zurücknehmen

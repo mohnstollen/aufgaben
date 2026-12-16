@@ -114,7 +114,7 @@ test('Wischen: nach rechts erledigt, nach links gelöscht', async ({ browser }) 
   expect(await page.evaluate(() => data.tasks.find(t => t.id === 'w1').done)).toBe(false);
 });
 
-test('Ansicht und Filter bleiben nach Neuladen erhalten', async ({ browser }) => {
+test('Filter und Sortierung bleiben nach Neuladen erhalten, gestartet wird mit „Heute“', async ({ browser }) => {
   const { page } = await open(browser);
   await expect(page.locator('#filters')).toBeHidden();                       // Tags stecken hinter dem Filter-Symbol
   await page.click('#filterBtn');
@@ -123,6 +123,8 @@ test('Ansicht und Filter bleiben nach Neuladen erhalten', async ({ browser }) =>
   expect(await taskNames(page)).toEqual(['Zahnarzt anrufen', 'Rasen mähen']);
   await page.selectOption('#sort', 'prio');
   await page.reload();
+  await expect(page.locator('#tabToday')).toHaveAttribute('aria-selected', 'true');
+  await page.click('#tabActive');
   await expect(page.locator('#filterCount')).toHaveText('1');               // aktiver Filter bleibt am Symbol sichtbar
   await page.click('#filterBtn');
   await expect(page.locator('.chip.active')).toHaveText(['#haus']);

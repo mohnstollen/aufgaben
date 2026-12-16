@@ -962,7 +962,7 @@ const LS_UI = 'taskmanager_ui';
 const LS_THEME = 'taskmanager_theme';
 const ui = loadUi();
 const VIEWS = ['today','active','later','archive'];
-let view = VIEWS.includes(ui.view) ? ui.view : 'active';
+let view = 'today';          // die App startet immer mit „Heute“
 let selDay = null;            // Heute-Ansicht: gewählter Tag der Wochenleiste (null = heute)
 let sortBy = ['due','prio','name','created'].includes(ui.sortBy) ? ui.sortBy : 'due';
 let searchTerm = '';

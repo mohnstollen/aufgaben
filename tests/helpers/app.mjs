@@ -14,6 +14,7 @@ export const task = (id, name, extra = {}) => ({ id, name, due: null, prio: 'Mit
  * @param {Date}   [o.now]        feste Uhrzeit (für datumsabhängige Tests)
  * @param {object} [o.native]     simulierte Android-App (siehe nativeMock)
  * @param {string} [o.colorScheme]
+ * @param {string} [o.view]       Tab nach dem Start (Standard: 'active' = Aufgaben)
  */
 export async function openApp(browser, o = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true,
@@ -32,6 +33,8 @@ export async function openApp(browser, o = {}) {
   page.on('pageerror', e => errors.push(e.message));
   page.on('dialog', d => d.accept());
   await page.goto(APP);
+  // Die App startet immer mit „Heute“; die meisten Tests prüfen die Liste unter „Aufgaben“
+  if ((o.view || 'active') !== 'today') await page.click(`.bn[data-view="${o.view || 'active'}"]`);
   return { ctx, page, errors };
 }
 

@@ -69,6 +69,7 @@ test('Ausgelöste Erinnerung offener Aufgaben wird beim Start nicht weggeräumt'
   const { ctx, page } = await open(browser, [task('a', 'Schon erinnert', { remind: '2026-11-12T09:00' })]);
   await ctx.addInitScript(() => localStorage.setItem('taskmanager_reminders', JSON.stringify({ a: { nid: 7, at: Date.parse('2026-11-12T08:00:00Z'), name: 'Schon erinnert' } })));
   await page.reload();
+  await page.click('#tabActive');                                    // App startet mit „Heute“
   await page.waitForTimeout(600);
   expect(await page.evaluate(() => window.__native.log.filter(l => l.startsWith('cancel')))).toEqual([]);
   await expect(page.locator('.badge.remind.past')).toHaveText('🔔 heute 09:00');

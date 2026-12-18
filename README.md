@@ -10,10 +10,19 @@ Gerät (Local Storage) – kein Konto, kein Tracking. Optional lassen sie sich �
 - **⚡ Schnellaufgaben**: Eingabezeile oben in der Liste – reiner Text wird eine kompakte
   Schnellaufgabe (nur Text, eigener Abschnitt oben); mit Datum/Tag/Priorität eine normale Aufgabe
 - **Schnelleingabe** im todo.txt-Stil (siehe unten)
-- Nach Fälligkeit **gruppiert**: Überfällig · Heute · Morgen · Nächste 7 Tage · Später · Ohne Datum,
+- **Untere Tab-Leiste** mit vier Ansichten und Zählern: **Heute** · **Aufgaben** · **Später** · **Erledigt**
+- **📅 Heute**: Begrüßung mit Fortschritt („1 von 4 erledigt“), Wochenleiste mit Punkten für fällige Aufgaben;
+  einen Tag antippen zeigt dessen Aufgaben, die Eingabezeile legt dann direkt für diesen Tag an
+- **👁 Sichtbar ab / „Später“**: Aufgaben, die erst später wichtig werden (Ostergeschenke, Urlaubsplanung,
+  Bastelprojekte), bekommen ein Startdatum. Bis dahin stehen sie nur unter „Später“ und tauchen dann
+  von selbst wieder auf. Was heute fällig ist, wird nie versteckt. Die Suche findet auch Zurückgestelltes.
+- **Festtage**: `ab ostern-3w`, `bis pfingsten`, `advent-1w` … – Ostern und die davon abhängigen Feste
+  rechnet die App selbst aus. Mit `jährlich` bleibt die Aufgabe am Fest verankert und wandert jedes Jahr mit
+  („3 Wochen vor Ostern“ statt „gleiches Datum wie letztes Jahr“)
+- Nach Fälligkeit **gruppiert**: Überfällig · Heute · Morgen · Nächste 7 Tage · Später fällig · Ohne Datum,
   mit relativen Angaben („heute“, „morgen“, „seit 2 Tagen“)
 - Sortieren nach Fälligkeit / Priorität / Name / Erstelldatum (bei Gleichstand nach Priorität bzw. Datum)
-- Filtern nach Tags, Live-Suche (auch in Notizen); Ansicht und Filter bleiben gespeichert
+- Filtern nach Tags, Live-Suche (auch in Notizen); Filter und Sortierung bleiben gespeichert, die App startet immer mit „Heute“
 - Antippen öffnet eine Aufgabe zum Bearbeiten
 - Auf dem Handy **wischen**: nach rechts = erledigt, nach links = löschen
 - Löschen und Abhaken lassen sich per **„Rückgängig“** zurücknehmen
@@ -238,6 +247,8 @@ Der Ordner `tests/` enthält Playwright-Tests für die wichtigsten Abläufe:
 - **Nextcloud Tasks** gegen einen CalDAV-Nachbau: Hochladen aller Felder, Änderungen in beide Richtungen,
   Konflikte, Löschen, Wiederholungen, zwei Geräte mit Sync-Datei, Einrichtung im Dialog
 - **Bedienung**: Gruppierung, Schnelleingabe, Bearbeiten, Rückgängig, Wischen, Filter, Design
+- **Später/Heute** (`tests/later.spec.mjs`): Festtage, Sichtbar ab, Wiederholung mit Fest-Anker,
+  Heute-Ansicht mit Wochenleiste, todo.txt `t:` und Nextcloud-Felder
 - **Linux-Anwendung** (`linux/test.mjs`, läuft im Linux-Job): das installierte `.deb` gleicht gegen
   denselben Nachbau Sync-Datei und Nextcloud Tasks ab, zwei Rechner, Neustart, `aufgaben --neu`
 
@@ -272,8 +283,20 @@ Beim Anlegen einfach alles in eine Zeile schreiben, z. B.
 | `24.12.`, `24.12.27`, `2026-12-24` | festes Datum (ohne Jahr: nächstes Vorkommen) |
 | `täglich`, `wöchentlich`, `zweiwöchentlich`, `monatlich`, `jährlich` | wiederholt sich im festen Rhythmus |
 | `rec:+2w` / `rec:2w` | alle 2 Wochen ab Fälligkeit / ab Erledigung (wie todo.txt) |
+| `bis 31.05.` / `bis:freitag` | Fälligkeit (das „bis“ verschwindet aus dem Namen) |
+| `ab 01.03.` / `ab +3m` / `ab:montag` | **Sichtbar ab** – bis dahin nur unter „Später“ |
+| `ostern-3w`, `pfingsten+1t`, `advent-1w` | Festtag mit Abstand (`t`/`d` Tage, `w` Wochen, `m` Monate) |
+| `ab ostern`, `bis weihnachten` | Festtag ohne Abstand – nur nach `ab`/`bis`, damit „Urlaub über Ostern“ ein Name bleibt |
 
-Nur das erste Datum wird erkannt; alles Übrige wird zum Namen.
+Feste: `neujahr`, `valentinstag`, `rosenmontag`, `aschermittwoch`, `karfreitag`, `ostern`, `ostermontag`, `muttertag`,
+`himmelfahrt`, `pfingsten`, `pfingstmontag`, `fronleichnam`, `advent` (1. Advent), `nikolaus`, `heiligabend`/`weihnachten`, `silvester`.
+Gemeint ist immer das nächste Vorkommen.
+
+Beispiele: `Ostergeschenke kaufen ab ostern-3w bis ostern-1w jährlich` ·
+`Osterurlaub: Unterkunft buchen ab 04.01. bis 31.01. (A)` · `Fahrradcomputer bauen ab +2m`
+
+Nur das erste Datum wird erkannt; alles Übrige wird zum Namen. Im todo.txt-Export steht das Startdatum als `t:JJJJ-MM-TT`
+(übliche todo.txt-Erweiterung „threshold“).
 
 ## ☁️ Synchronisation mit Nextcloud
 Die App speichert alle Aufgaben als JSON-Datei in Deiner Nextcloud (Standard:
@@ -342,6 +365,8 @@ abgeschaltet werden.
 | Tags | Kategorien |
 | Erledigt | Abgeschlossen |
 | Schnellaufgabe, Wiederholung | eigene Felder `X-AUFGABEN-QUICK`, `X-AUFGABEN-REC` (in Tasks nicht sichtbar) |
+| Sichtbar ab | Start (`DTSTART`); liegt es nicht vor der Fälligkeit, im eigenen Feld `X-AUFGABEN-START` |
+| Fest-Anker („3 Wochen vor Ostern“) | eigenes Feld `X-AUFGABEN-ANCHOR` |
 
 - Beim Zurückschreiben ändert die App nur die Felder, die sich unterscheiden. Erinnerungen, Unteraufgaben,
   Startdatum und alles andere, was die Nextcloud an einer Aufgabe speichert, bleiben erhalten.
